@@ -59,7 +59,7 @@ else:
 
 _tbb = Extension("tbb._api", ["tbb/api.i"],
         include_dirs=[os.path.join(tbb_root, 'include')] if not use_compiler_tbb else [],
-        swig_opts   =['-c++', '-O', '-threads'] + (  # add '-builtin' later
+        swig_opts   =['-c++', '-O', '-threads'] + (
               ['-I' + os.path.join(tbb_root, 'include')] if not use_compiler_tbb else []),
         extra_compile_args=compile_flags + tbb_flag,
         extra_link_args=tbb_flag,
